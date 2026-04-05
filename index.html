@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Interior Design Studio | Spaces That Feel Like Home</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #F5F1EB;
+      font-family: 'Inter', sans-serif;
+      color: #2C2825;
+      line-height: 1.4;
+      padding: 2rem 1.5rem;
+    }
+
+    .dashboard {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* LEFT SIDE: homepage with images */
+    .studio-homepage {
+      background: #FFFFFF;
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+    }
+
+    .homepage-inner {
+      padding: 2rem 2rem 2.5rem 2rem;
+    }
+
+    /* navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #F0E8E0;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #B87B5A, #9A5E3E);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #3D352F;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #B87B5A;
+    }
+    .book-call {
+      background: #F7F2EC;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+    .book-call:hover {
+      background: #B87B5A;
+      color: white !important;
+    }
+
+    /* hero image gallery style */
+    .hero-image {
+      width: 100%;
+      border-radius: 1.5rem;
+      margin: 1.2rem 0 1.5rem 0;
+      overflow: hidden;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.2);
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease;
+      object-fit: cover;
+      max-height: 260px;
+    }
+    .hero-image:hover img {
+      transform: scale(1.02);
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #2C2825;
+      margin-bottom: 0.8rem;
+    }
+    .tagline {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #5C4B3E;
+      margin-bottom: 0.8rem;
+      border-left: 4px solid #DAB88B;
+      padding-left: 1rem;
+    }
+    .description {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #5A4A3C;
+      margin-bottom: 1.2rem;
+      max-width: 95%;
+    }
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0 1.2rem;
+    }
+    .btn-primary {
+      background: #B87B5A;
+      color: white;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-weight: 600;
+      border-radius: 48px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 2px 8px rgba(184, 123, 90, 0.2);
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary:hover {
+      background: #9E5F3E;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1.5px solid #D9C6B6;
+      color: #4D3A2C;
+      padding: 0.9rem 1.8rem;
+      font-weight: 600;
+      border-radius: 48px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-secondary:hover {
+      border-color: #B87B5A;
+      background: #FEF7F0;
+    }
+
+    .trust-row {
+      background: #FCF8F3;
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0.8rem 0 1.2rem;
+      font-size: 0.9rem;
+    }
+    .stars {
+      color: #F5B642;
+      letter-spacing: 2px;
+    }
+
+    .stats-grid {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0 1.2rem;
+    }
+    .stat-card {
+      background: #FEFAF6;
+      border-radius: 24px;
+      padding: 1rem 1.2rem;
+      text-align: center;
+      flex: 1;
+      min-width: 110px;
+      border: 1px solid #F0E4D8;
+      transition: all 0.2s;
+    }
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #B87B5A;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #5E4B3C;
+    }
+
+    .insight-quote {
+      margin-top: 1.8rem;
+      padding-top: 1rem;
+      border-top: 1px solid #EFE3D9;
+    }
+    .clarity-quote {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #3A322C;
+    }
+    .quote-author {
+      font-size: 0.75rem;
+      color: #9B8472;
+      margin-top: 0.3rem;
+    }
+
+    /* RIGHT SIDE — design principles */
+    .principles-sidebar {
+      background: #FFFFFF;
+      border-radius: 2rem;
+      box-shadow: 0 25px 40px -14px rgba(0, 0, 0, 0.08);
+      padding: 2rem 1.8rem;
+      position: sticky;
+      top: 2rem;
+    }
+    .sidebar-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #B87B5A;
+      letter-spacing: -0.2px;
+    }
+    .principle-card {
+      background: #FEFAF7;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      margin-bottom: 1.3rem;
+      border-left: 5px solid #DAB88B;
+    }
+    .principle-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .principle-title i {
+      color: #B87B5A;
+    }
+    .golden-quote {
+      background: #F5EDE5;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      margin: 1.5rem 0 1rem;
+      text-align: center;
+    }
+    .golden-quote p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      font-style: italic;
+      color: #2E2A26;
+    }
+    .profile-mock {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #EFE5DD;
+      font-size: 0.8rem;
+    }
+    .profile-mock img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #EADBCE;
+    }
+
+    @media (max-width: 980px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .principles-sidebar {
+        position: static;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+    @media (max-width: 550px) {
+      .homepage-inner {
+        padding: 1.2rem;
+      }
+      .button-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- LEFT SIDE: Interior Design Studio homepage WITH IMAGES -->
+  <div class="studio-homepage">
+    <div class="homepage-inner">
+      <!-- Navigation -->
+      <div class="nav-bar">
+        <div class="logo">INTERIORS</div>
+        <div class="nav-links">
+          <a href="#">About</a>
+          <a href="#">Work</a>
+          <a href="#">Services</a>
+          <a href="#" class="book-call">Book a Call</a>
+        </div>
+      </div>
+
+      <!-- Hero / main visual: stylish interior image -->
+      <div class="hero-image">
+        <img 
+          src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&auto=format" 
+          alt="Elegant living room with warm textures and modern interior design"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="studio-badge" style="font-size:0.85rem; text-transform:uppercase; letter-spacing:2px; font-weight:600; color:#B87B5A; margin-bottom:0.5rem;">Interior Design Studio</div>
+      <h1>Spaces that feel like home.</h1>
+      <div class="tagline">We create beautiful interiors tailored to your lifestyle and vision.</div>
+      <div class="description">
+        From cozy apartments to luxury villas — every detail curated to reflect your story.
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-group">
+        <button class="btn-primary" id="freeConsultBtn">✨ Get Free Consult</button>
+        <button class="btn-secondary" id="viewProjectsBtn">View Projects →</button>
+      </div>
+
+      <!-- Trust row with stars -->
+      <div class="trust-row">
+        <span>Trusted by 200+ happy clients</span>
+        <span class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </span>
+        <span class="rating-number">4.9 rating</span>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">★ 4.9</div>
+          <div class="stat-label">Client Rating</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">200+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+      </div>
+
+      <!-- Small secondary image for extra warmth (optional) -->
+      <div style="margin: 1rem 0 0.5rem; border-radius: 1rem; overflow: hidden; max-width: 100%;">
+        <img 
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format" 
+          alt="Cozy interior corner with plants and natural light" 
+          style="width:100%; border-radius:1rem; max-height:180px; object-fit:cover;"
+          loading="lazy"
+        >
+      </div>
+
+      <!-- clarity quote (matches the original reference) -->
+      <div class="insight-quote">
+        <div class="clarity-quote">“Clarity converts. Confusion kills.”</div>
+        <div class="quote-author">Most homepages fail not because they look bad but because they confuse.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE: design principles + insights (conversion focused) -->
+  <div class="principles-sidebar">
+    <div class="sidebar-header">
+      <h3>⚡ What happens in the first 5 seconds</h3>
+      <p style="color:#7B6B5E; margin-top:6px;">Conversion-focused design — from the brief</p>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-title">
+        <i class="fas fa-heading"></i> Clear headline
+      </div>
+      <div class="principle-desc">
+        Answers “Is this for me?” in one second. No riddles — instant relevance.
+      </div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-title">
+        <i class="fas fa-fingerprint"></i> One clear action
+      </div>
+      <div class="principle-desc">
+        Not 5 buttons. One path. One decision only. Primary CTA stands out.
+      </div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-title">
+        <i class="fas fa-chart-line"></i> Instant trust
+      </div>
+      <div class="principle-desc">
+        Numbers. Proof. Ratings. Before they scroll — social proof & stats at first glance.
+      </div>
+    </div>
+
+    <div class="golden-quote">
+      <i class="fas fa-quote-left" style="font-size:1.6rem; color:#C29A7A;"></i>
+      <p>Clarity converts. Confusion kills.</p>
+      <div class="failure-note" style="font-size:0.8rem; color:#8F7764;">
+        Most homepages fail not because they look bad but because they confuse.
+      </div>
+    </div>
+
+    <!-- Profile area with tiny avatar image (using unsplash avatar style) -->
+    <div class="profile-mock">
+      <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Noor Sehar profile" style="width:44px; height:44px; border-radius:50%; object-fit:cover;">
+      <div>
+        <strong>Noor Sehar · 2nd</strong><br>
+        <span style="font-size: 0.7rem;">WordPress & WooCommerce Developer | Helping brands convert</span>
+        <div style="font-size: 0.7rem; margin-top: 4px;">⭐ “You spent money on a website... clarity wins.”</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive CTA alerts (non-intrusive demo) -->
+<script>
+  (function() {
+    const consultBtn = document.getElementById('freeConsultBtn');
+    const projectsBtn = document.getElementById('viewProjectsBtn');
+    
+    if (consultBtn) {
+      consultBtn.addEventListener('click', () => {
+        alert("✨ Get Free Consult — Let’s create your dream space. Schedule a call today!");
+      });
+    }
+    
+    if (projectsBtn) {
+      projectsBtn.addEventListener('click', () => {
+        alert("🏠 Explore our portfolio — see how we transform houses into homes.");
+      });
+    }
+    
+    const allNavLinks = document.querySelectorAll('.nav-links a, .book-call');
+    allNavLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (link.getAttribute('href') === '#') {
+          e.preventDefault();
+          alert(`🚀 Navigate to ${link.innerText} — fully responsive interior studio.`);
+        }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
